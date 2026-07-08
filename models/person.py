@@ -7,9 +7,11 @@ class Person:
 
     def __init__(self, name, email, id=None):
         # Assign a fresh ID unless one was provided (e.g. when loading from disk).
+        # Use type(self) so each subclass keeps its own counter consistently.
         if id is None:
-            Person._id_counter += 1
-            id = Person._id_counter
+            cls = type(self)
+            cls._id_counter += 1
+            id = cls._id_counter
         self.id = id
         self.name = name
         self.email = email  # goes through the validating setter below
